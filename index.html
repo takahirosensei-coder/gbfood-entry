@@ -1,0 +1,731 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>ジーバーFOOD おしごと・活動情報登録</title>
+
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+
+<style>
+
+:root {
+  --green: #005440;
+  --cream: #f8f4e9;
+  --orange: #e95010;
+  --text: #333333;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Hiragino Sans", "Noto Sans JP",
+    "Yu Gothic", sans-serif;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.container {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 28px 18px 40px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.slogan {
+  color: var(--green);
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.logo {
+  display: block;
+  width: 85%;
+  max-width: 300px;
+  height: auto;
+  margin: 0 auto 18px;
+}
+
+.partner {
+  font-size: 14px;
+  color: var(--green);
+  font-weight: bold;
+}
+
+.company {
+  font-size: 13px;
+  color: #555;
+}
+
+h1 {
+  color: var(--green);
+  font-size: 23px;
+  line-height: 1.5;
+  text-align: center;
+  margin: 24px 0 18px;
+}
+
+.intro {
+  font-size: 16px;
+  margin-bottom: 24px;
+}
+
+.form-card {
+  background: white;
+  padding: 24px 20px;
+  border-radius: 16px;
+  box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.field {
+  margin-bottom: 25px;
+}
+
+.field-title {
+  display: block;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.required {
+  display: inline-block;
+  font-size: 11px;
+  color: white;
+  background: var(--orange);
+  padding: 1px 7px;
+  border-radius: 4px;
+  vertical-align: middle;
+  margin-left: 7px;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  min-height: 54px;
+  padding: 12px;
+  border: 1px solid #b8c1bc;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 17px;
+  background: #fff;
+  color: var(--text);
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 25px;
+  min-width: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+.help {
+  font-size: 14px;
+  color: #666;
+  margin: 0 0 12px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 12px;
+  margin-bottom: 10px;
+  border: 1px solid #ccd5d0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.check-item:has(input:checked) {
+  background: #edf6f0;
+  border-color: var(--green);
+}
+
+input[type="checkbox"] {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  accent-color: var(--green);
+}
+
+.privacy {
+  font-size: 13px;
+  color: #666;
+  margin: 24px 0;
+}
+
+button {
+  width: 100%;
+  min-height: 58px;
+  border: none;
+  border-radius: 9px;
+  background: var(--green);
+  color: white;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+#status {
+  text-align: center;
+  font-size: 14px;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  color: #b42318;
+}
+
+.auth-info {
+  background: #edf6f0;
+  color: var(--green);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.success-card {
+  background: white;
+  border-radius: 16px;
+  padding: 35px 22px;
+  text-align: center;
+}
+
+.success-icon {
+  width: 65px;
+  height: 65px;
+  line-height: 65px;
+  border-radius: 50%;
+  background: var(--green);
+  color: white;
+  font-size: 32px;
+  margin: 0 auto 20px;
+}
+
+.success-card h2 {
+  color: var(--green);
+  font-size: 23px;
+}
+
+footer {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 12px;
+  color: #666;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <header>
+
+    <div class="slogan">
+      世界が羨む高齢社会を。
+    </div>
+
+    <img
+      class="logo"
+      src="https://childcaresupport.jp/ccs/wp-content/uploads/2026/11/gbaaa-1L_4c.png"
+      alt="ジーバーFOOD">
+
+    <div class="partner">
+      東京都足立区パートナー
+    </div>
+
+    <div class="company">
+      株式会社チャイルドケアサポート
+    </div>
+
+  </header>
+
+
+  <main id="registration">
+
+    <h1>おしごと・活動情報登録</h1>
+
+    <p class="intro">
+      お仕事に興味がある方はもちろん、
+      活動の様子や今後の情報を知りたいという方も、
+      お気軽にご登録ください。
+    </p>
+
+    <div id="authInfo" class="auth-info" hidden>
+      LINE認証済み：
+      <strong id="lineName"></strong>
+    </div>
+
+    <form id="entryForm" class="form-card">
+
+      <div class="field">
+
+        <label class="field-title" for="nickname">
+          ニックネーム
+          <span class="required">必須</span>
+        </label>
+
+        <input
+          type="text"
+          id="nickname"
+          placeholder="ニックネームを入力"
+          maxlength="50"
+          required>
+
+      </div>
+
+
+      <div class="field">
+
+        <label class="field-title" for="age">
+          年齢
+          <span class="required">必須</span>
+        </label>
+
+        <select id="age" required>
+
+          <option value="">選択してください</option>
+          <option>20歳未満</option>
+          <option>20代</option>
+          <option>30代</option>
+          <option>40代</option>
+          <option>50代</option>
+          <option>60〜64歳</option>
+          <option>65〜69歳</option>
+          <option>70〜74歳</option>
+          <option>75〜79歳</option>
+          <option>80歳以上</option>
+
+        </select>
+
+      </div>
+
+
+      <div class="field">
+
+        <label class="field-title" for="area">
+          お住まいのエリア
+          <span class="required">必須</span>
+        </label>
+
+        <select id="area" required>
+
+          <option value="">選択してください</option>
+          <option>六町・南花畑</option>
+          <option>保木間・花畑</option>
+          <option>竹ノ塚</option>
+          <option>梅島・梅田</option>
+          <option>西新井</option>
+          <option>綾瀬</option>
+          <option>北綾瀬・佐野</option>
+          <option>五反野・青井</option>
+          <option>北千住</option>
+          <option>江北・扇・興野</option>
+          <option>鹿浜・新田</option>
+          <option>舎人・入谷</option>
+          <option>その他の足立区内</option>
+          <option>足立区外・東京都内</option>
+          <option>埼玉県</option>
+          <option>千葉県</option>
+          <option>その他</option>
+
+        </select>
+
+      </div>
+
+
+      <fieldset>
+
+        <legend class="field-title">
+          興味のある内容
+        </legend>
+
+        <p class="help">
+          複数選択できます。
+          情報を知りたいだけの方は、
+          選択せずに登録できます。
+        </p>
+
+        <label class="check-item">
+
+          <input
+            type="checkbox"
+            name="interest"
+            value="ジーバーFOODでのおしごと">
+
+          <span>
+            ジーバーFOODでのおしごと
+          </span>
+
+        </label>
+
+        <label class="check-item">
+
+          <input
+            type="checkbox"
+            name="interest"
+            value="コミュニティーサポーター">
+
+          <span>
+            コミュニティーサポーター
+          </span>
+
+        </label>
+
+        <label class="check-item">
+
+          <input
+            type="checkbox"
+            name="interest"
+            value="おしごと説明会の情報">
+
+          <span>
+            おしごと説明会の情報
+          </span>
+
+        </label>
+
+      </fieldset>
+
+
+      <p class="privacy">
+        LINEユーザーID・LINE登録名および
+        入力された登録情報は、
+        ジーバーFOODの活動案内や
+        ご連絡のために使用します。
+      </p>
+
+      <button id="submitButton" type="submit" disabled>
+        LINE認証中...
+      </button>
+
+      <div id="status" role="status"
+           aria-live="polite"></div>
+
+    </form>
+
+  </main>
+
+
+  <section id="successScreen"
+           class="success-card" hidden>
+
+    <div class="success-icon">✓</div>
+
+    <h2 id="successTitle">
+      ご登録ありがとうございます！
+    </h2>
+
+    <p>
+      ジーバーFOODの活動の様子や、
+      今後の情報をお届けしていきます。
+    </p>
+
+    <p>
+      これからのジーバーFOODを
+      どうぞよろしくお願いいたします。
+    </p>
+
+    <button id="closeButton">
+      閉じる
+    </button>
+
+  </section>
+
+
+  <footer>
+    ジーバーFOOD by トータス<br>
+    株式会社チャイルドケアサポート
+  </footer>
+
+</div>
+
+
+<script>
+
+/* ===============================
+   システム設定
+================================ */
+
+const LIFF_ID =
+  '2011888851-MPfLw4gs';
+
+const GAS_URL =
+  'https://script.google.com/macros/s/AKfycbzU-QCfxGNR8-ED8a20zQAxN23WLt-1z7xNmAN6OemyBVTVrlbE2Yz402HI9O3UluL8/exec';
+
+const form =
+  document.getElementById('entryForm');
+
+const submitButton =
+  document.getElementById('submitButton');
+
+const statusBox =
+  document.getElementById('status');
+
+let authenticated = false;
+let submitting = false;
+
+
+/* ===============================
+   LINE認証
+================================ */
+
+async function initializeLiff() {
+
+  try {
+
+    await liff.init({
+      liffId: LIFF_ID
+    });
+
+    if (!liff.isLoggedIn()) {
+
+      liff.login({
+        redirectUri:
+          'https://takahirosensei-coder.github.io/gbfood-entry/'
+      });
+
+      return;
+
+    }
+
+    const idToken = liff.getIDToken();
+
+    if (!idToken) {
+      throw new Error('IDトークンを取得できません。');
+    }
+
+    const profile = await liff.getProfile();
+
+    document.getElementById('lineName')
+      .textContent = profile.displayName;
+
+    document.getElementById('authInfo')
+      .hidden = false;
+
+    authenticated = true;
+
+    submitButton.disabled = false;
+    submitButton.textContent = '登録する';
+
+    statusBox.textContent = '';
+
+  } catch (error) {
+
+    authenticated = false;
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'LINE認証が必要です';
+
+    statusBox.className = 'error';
+
+    statusBox.textContent =
+      'LINE認証ができませんでした。' +
+      'LINEのメニューから開き直してください。';
+
+  }
+
+}
+
+
+/* ===============================
+   登録処理
+================================ */
+
+form.addEventListener('submit', async function(event) {
+
+  event.preventDefault();
+
+  if (!authenticated || submitting) {
+    return;
+  }
+
+  if (!form.reportValidity()) {
+    return;
+  }
+
+  const nickname =
+    document.getElementById('nickname').value.trim();
+
+  if (!nickname) {
+
+    statusBox.className = 'error';
+    statusBox.textContent =
+      'ニックネームを入力してください。';
+
+    return;
+
+  }
+
+  submitting = true;
+
+  submitButton.disabled = true;
+  submitButton.textContent = '登録中...';
+
+  statusBox.className = '';
+  statusBox.textContent =
+    '登録しています。少々お待ちください。';
+
+  try {
+
+    const idToken = liff.getIDToken();
+
+    if (!idToken) {
+      throw new Error('LINE認証が必要です。');
+    }
+
+    const interests = Array.from(
+      document.querySelectorAll(
+        'input[name="interest"]:checked'
+      )
+    ).map(item => item.value);
+
+    const data = {
+
+      idToken: idToken,
+
+      nickname: nickname,
+
+      age: document.getElementById('age').value,
+
+      area: document.getElementById('area').value,
+
+      interests: interests
+
+    };
+
+    const response = await fetch(GAS_URL, {
+
+      method: 'POST',
+
+      headers: {
+        'Content-Type': 'text/plain;charset=UTF-8'
+      },
+
+      body: JSON.stringify(data),
+
+      redirect: 'follow',
+
+      credentials: 'omit'
+
+    });
+
+    if (!response.ok) {
+      throw new Error('通信エラー');
+    }
+
+    const result = await response.json();
+
+    if (!result.success) {
+
+      throw new Error(
+        result.message || '登録できませんでした。'
+      );
+
+    }
+
+    if (result.type === 'update') {
+
+      document.getElementById('successTitle')
+        .textContent = '登録情報を更新しました！';
+
+    }
+
+    document.getElementById('registration')
+      .hidden = true;
+
+    document.getElementById('successScreen')
+      .hidden = false;
+
+    window.scrollTo(0, 0);
+
+  } catch (error) {
+
+    statusBox.className = 'error';
+
+    statusBox.textContent =
+      '登録完了を確認できませんでした。' +
+      '通信環境をご確認のうえ、' +
+      'もう一度お試しください。';
+
+    submitButton.disabled = false;
+    submitButton.textContent = '登録する';
+
+  } finally {
+
+    submitting = false;
+
+  }
+
+});
+
+
+/* ===============================
+   完了画面を閉じる
+================================ */
+
+document.getElementById('closeButton')
+  .addEventListener('click', function() {
+
+    if (liff.isInClient()) {
+
+      liff.closeWindow();
+
+    } else {
+
+      window.location.href =
+        'https://childcaresupport.jp/';
+
+    }
+
+  });
+
+
+initializeLiff();
+
+</script>
+
+</body>
+</html>
